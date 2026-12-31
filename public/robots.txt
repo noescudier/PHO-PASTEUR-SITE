@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Remplacez l'URL ci-dessous par votre URL publique finale (ex. Vercel, Netlify ou nom de domaine personnalisé)
+Sitemap: https://pho-pasteur.fr/sitemap.xml

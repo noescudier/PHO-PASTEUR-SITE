@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #080606;
+  --color-charcoal: #110A0A;
+  --color-burgundy: #3A080A;
+  --color-lacquer: #9E1B20;
+  --color-crimson: #B81D24;
+  --color-cream: #F4ECE1;
+  --color-warm-grey: #CFC6BC;
+  --color-gold: #C89B4B;
+  --color-jade: #1E4635;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #080606;
+    color: #F4ECE1;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Unified airy body typography using the exact Plus Jakarta Sans font of the crimson kickers */
+.editorial-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.018em;
+  word-spacing: 0.04em;
+  line-height: 1.72;
+}
+
+/* Subtle studio film grain overlay (CSS-only, pointer-events none) */
+.studio-grain {
+  background-image: radial-gradient(rgba(244, 236, 225, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Diffused crimson studio lighting backdrop */
+.studio-red-radial {
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 46%,
+    rgba(184, 29, 36, 0.28) 0%,
+    rgba(110, 14, 18, 0.16) 36%,
+    rgba(58, 8, 10, 0.08) 62%,
+    rgba(8, 6, 6, 0) 100%
+  );
+}
+
+.studio-burgundy-section {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    rgba(58, 8, 10, 0.48) 0%,
+    rgba(17, 10, 10, 0.96) 55%,
+    #080606 100%
+  );
+}
+
+/* Soft crimson glow on card hover */
+.card-studio-hover {
+  transition: border-color 320ms ease, box-shadow 380ms ease, transform 320ms ease, background-color 320ms ease;
+}
+
+.card-studio-hover:hover {
+  border-color: rgba(184, 29, 36, 0.45);
+  box-shadow: 0 22px 54px -20px rgba(184, 29, 36, 0.34), 0 0 0 1px rgba(184, 29, 36, 0.14);
+}
+
+/* Smooth focus ring for dark canvas accessibility */
+:focus-visible {
+  outline: 2px solid #C89B4B;
+  outline-offset: 2px;
+}
+
+/* Custom sleek scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C1516;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E1B20;
+}
+
+/* Hide scrollbar on horizontal touch-swipe rails while keeping full momentum scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-fade-up {
+  animation: softFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
